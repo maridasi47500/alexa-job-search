@@ -55,17 +55,21 @@
                             "name": "monrayon",
                             "type": "AMAZON.NUMBER",
                             "samples": [
-                                "je cherche un emploi à {maville} dans un rayon de {monrayon} km",
-                                "je cherche un emploi dans un rayon de {monrayon} km",
-                                "dans un rayon de {monrayon} km"
+                                "je cherche un emploi à {maville} dans un rayon de {monrayon} kilometre",
+                                "je cherche un emploi dans un rayon de {monrayon} kilometre",
+                                "{monrayon} kilometre",
+                                "dans un rayon de {monrayon} kilomètre"
                             ]
                         }
                     ],
                     "samples": [
-                        "je cherche un emploi dans un rayon de {monrayon} km",
-			"je cherche un emploi de {jobname} à {maville} dans un rayon de {monrayon} km",
+			"je cherche un emploi de {jobname} à {maville} dans un rayon de {monrayon} kilometre",
                         "je cherche un emploi de {jobname} à {maville}",
-                        "je cherche un emploi dans un rayon de {monrayon}",
+                        "{jobname} à {maville}",
+                        "un emploi de {jobname} à {maville}",
+                        "les offres de {jobname}",
+                        "les offres à {maville}",
+                        "{jobname} à {maville} dans un rayon de {monrayon} kilometre",
                         "je cherche un emploi dans {maville}",
                         "je cherche un emploi à {maville}",
                         "je cherche un emploi de {jobname}"
@@ -111,6 +115,11 @@
                     "values": [
                         {
                             "name": {
+                                "value": "technicien informatique"
+                            }
+                        },
+                        {
+                            "name": {
                                 "value": "technicien support informatique"
                             }
                         },
@@ -122,6 +131,65 @@
                         {
                             "name": {
                                 "value": "développeuse web"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ruby on rails"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "express"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "ruby"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "php"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "angular"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "symfony"
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "développeuse wordpress",
+            "synonyms": ["développeuse word press","développeuse WordPress","développeuse word presse"]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "développeur wordpress",
+            "synonyms": ["développeur word press","développeur WordPress","développeur word presse"]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "wordpress",
+            "synonyms": ["word press","WordPress","word presse"]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "node.js",
+            "synonyms": ["node point j.s.","node j. s."]
+                            }
+                        },
+                        {
+                            "name": {
+                                "value": "python"
                             }
                         },
                         {
@@ -188,7 +256,7 @@
                 "variations": [
                     {
                         "type": "PlainText",
-                        "value": "ok, je vais pouvoir te donner les résultats de ta recherche, tu cherches un emploi de {jobname} à {maville} dans un rayon de {monrayon}  km, dis oui pour confirmer?"
+                        "value": "dis une seconde fois oui pour confirmer que tu chercher bien un emploi de {jobname} à {maville} dans un rayon de {monrayon}  kilometre ou dis que tu cherches le nom d'un autre emploi pour annuler"
                     }
                 ]
             },
@@ -197,11 +265,11 @@
                 "variations": [
                     {
                         "type": "PlainText",
-                        "value": "dans un rayon de combien de km cherches tu un emploi de {jobname} à {maville} ?"
+                        "value": "dans un rayon de combien de kilometre cherches tu un emploi de {jobname} à {maville} ?"
                     },
                     {
                         "type": "PlainText",
-                        "value": "dans un rayon de combien de km cherches tu un emploi à {maville} ?"
+                        "value": "dans un rayon de combien de kilometre cherches tu un emploi à {maville} ?"
                     }
                 ]
             },
@@ -210,7 +278,11 @@
                 "variations": [
                     {
                         "type": "PlainText",
-                        "value": "ok. tu cherches un emploi dans un rayon de {monrayon} km, c'est bien ça ?"
+                        "value": "tel que je le comprends, tu cherches un emploi de {jobname} à {maville} dans un rayon de {monrayon} kilometre, dis oui pour continuer  "
+                    },
+                    {
+                        "type": "PlainText",
+                        "value": "ok. tu cherches un emploi dans un rayon de {monrayon} kilometre, c'est bien ça ?"
                     }
                 ]
             },
@@ -248,7 +320,7 @@
                     },
                     {
                         "type": "PlainText",
-                        "value": "ok, tu cherches un emploi à {maville}"
+                        "value": "ok, dis oui si tu cherches un emploi à {maville}"
                     }
                 ]
             },
@@ -269,7 +341,7 @@
                     },
                     {
                         "type": "PlainText",
-                        "value": "peux tu me dire quel emploi tu recherches "
+                        "value": "peux tu me dire quel emploi tu recherches ? dis moi par exemple technicienne informatique ou développeuse web "
                     }
                 ]
             },
@@ -286,7 +358,7 @@
                     },
                     {
                         "type": "PlainText",
-                        "value": "tu cherches bien un emploi de {jobname}"
+                        "value": "tu cherches bien un emploi de {jobname}, dis oui pour confirmer"
                     },
                     {
                         "type": "PlainText",
