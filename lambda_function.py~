@@ -97,19 +97,16 @@ def getReponseFromAPI(postalcode, jobname, rayon, villenom):
         a+=". "
         if len(zz) == 1:
             a += ". pour avoir plus d'informations l'offre d'emploi, demande moi plus de détails sur la premiere offre "
-
         if len(zz) > 1:
             a += ". pour avoir plus d'informations sur chaque offre d'emploi, demande moi plus de détails sur la premiere "
-            if len(zz) - 1 == 2:
+            if (len(zz) - 1) == 2:
                 a+=" ou deuxième offre"
-            if len(zz) - 1 > 2:
+            if (len(zz) - 1) > 2:
                 a += ", deuxieme "
-            if len(zz) - 1 > 3:
-
+            if (len(zz) - 1) > 3:
                 a+=", troisieme offre etc jusqu'à la "
                 a += " <say-as interpret-as=\"ordinal\">"+str(len(zz) - 1)+"</say-as>" 
                 a+= "  offre"
-
         #a += list(list(response.text.split("zoneAfficherListeOffres"))[1].split("h1"))[0] # JSON response content
     except Exception as e:
         a = "Error occurred: "+str(e) + "."
@@ -256,15 +253,16 @@ class IntentReflectorHandler(AbstractRequestHandler):
                 speak_output = "l'offre de " + myoffer["content"]["title"] + " a été " + myoffer["content"]["subdescription"] + (" par " if len(company) > 0 else " ") + company + " et est basée à " + address[:myaddress]
                 speak_output += ". si tu veux, tu peux me demander l'identifiant de l'offre pour consulter toi-même la description complète."
             except Exception as e:
-                speak_output = "désolée, l'offre que vous demandez n'est pas disponible. "
+                speak_output = "désolée, la <say-as interpret-as=\"ordinal\">"+str(numerooffre + 1)+"</say-as>  offre n'est pas disponible. "
                 nombre=""
-                match len(listeoffres):
-                    case 0:
-                        nombre="il n'y a aucun résultat pour votre recherche"
-                    case 1:
-                        nombre=" il y a un seul résultat pour votre recherche."
-                    case _:
-                        nombre= " j'ai "+str(len(listeoffres))+" résultats pour votre recherche"
+                values={
+                    0: "il n'y a aucun résultat pour votre recherche de "+nomoffre["job"]+" .",
+                    1: " il y a un seul résultat pour votre recherche de  "+nomoffre["job"]+" ."
+                }
+                try:
+                    nombre=values[len(listeoffres)]
+                except:
+                    nombre= " j'ai "+str(len(listeoffres))+" résultats pour votre recherche  "+nomoffre["job"]+" ."
                 speak_output += nombre
                 #speak_output = "erreur s'est produire : "+str(e).replace("\"", "").replace("'","")+ step
         elif intent_name == "JobOfferId":

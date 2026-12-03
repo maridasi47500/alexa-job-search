@@ -251,13 +251,15 @@ class IntentReflectorHandler(AbstractRequestHandler):
                 step +="5, "
                 #speak_output = "tu voudrais avoir plus d'information sur l'offre numero  "+str(numerooffre) + " c'est bien ça ?"
                 speak_output = "l'offre de " + myoffer["content"]["title"] + " a été " + myoffer["content"]["subdescription"] + (" par " if len(company) > 0 else " ") + company + " et est basée à " + address[:myaddress]
-                speak_output += ". si tu veux, tu peux me demander l'identifiant de l'offre pour consulter toi-même la description complète."
+                speak_output += ". demande moi l'identifiant de la <say-as interpret-as=\"ordinal\">"+str(numerooffre + 1)+"</say-as>  offre pour consulter toi-même la description complète."
             except Exception as e:
-                speak_output = "désolée, la <say-as interpret-as=\"ordinal\">"+str(numerooffre + 1)+"</say-as>  offre n'est pas disponible. "
+                speak_output = "la <say-as interpret-as=\"ordinal\">"+str(numerooffre + 1)+"</say-as>  offre n'est pas disponible. "
                 nombre=""
+                str1="il n'y a aucun résultat pour votre recherche de "+nomoffre["job"]+" ."
+                str2=" il y a un seul résultat pour votre recherche de  "+nomoffre["job"]+" ."
                 values={
-                    0: "il n'y a aucun résultat pour votre recherche de "+nomoffre["job"]+" .",
-                    1: " il y a un seul résultat pour votre recherche de  "+nomoffre["job"]+" ."
+                    0: str1,
+                    1: str2
                 }
                 try:
                     nombre=values[len(listeoffres)]
