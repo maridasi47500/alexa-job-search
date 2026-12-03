@@ -16,6 +16,7 @@ from ask_sdk_model import Response
 import requests
 import json
 listeoffres={}
+nomoffre={}
 def getDescriptionFromAPI(numero, myoffer):
     a=""
     try:
@@ -60,8 +61,8 @@ def getReponseFromAPI(postalcode, jobname, rayon, villenom):
         print(response.text)
         zz=response.text.split("{\"coordonnees\":{")
         if len(zz) > 1:
-            a+ = "ok. voilà les résultats de la recherche d'emploi de " + jobname + " à " + villenom + " dans un rayon de " + str(rayon) + " km "
-            a+= "Dans les 10 résultats, J'ai trouvé des offres de :  "
+            a+= "ok. voilà les résultats de la recherche d'emploi de " + jobname + " à " + villenom + " dans un rayon de " + str(rayon) + " km. "
+            a+= "Dans les "+str(len(zz) - 1)+" résultats, J'ai trouvé des offres de :  "
         else:
             a+="malheureusement, aucun résultat ne correspond à la recherche d'emploi de " + jobname + " à " + villenom + " dans un rayon de " + str(rayon) + " km ."
             a+=" tu peux essayer de me demander des offres de "+jobname + " dans une autre ville ou des offres à "+ villenom + " pour un autre métier ou une autre compétence." 
@@ -94,8 +95,20 @@ def getReponseFromAPI(postalcode, jobname, rayon, villenom):
             paspremier=True
         a=a.replace("H/F", "femme ou homme")
         a+=". "
+        if len(zz) == 1:
+            a += ". pour avoir plus d'informations l'offre d'emploi, demande moi plus de détails sur la premiere offre "
+
         if len(zz) > 1:
-            a += ". pour avoir plus d'informations sur chaque offre d'emploi, demande moi plus de détails sur la premiere , deuxieme, troisieme offre, etc. jusqu'à la dixième." 
+            a += ". pour avoir plus d'informations sur chaque offre d'emploi, demande moi plus de détails sur la premiere "
+            if len(zz) - 1 == 2:
+                a+=" ou deuxième offre"
+            if len(zz) - 1 > 2:
+                a += ", deuxieme "
+            if len(zz) - 1 > 3:
+
+                a+=", troisieme offre etc jusqu'à la "
+                a += " <say-as interpret-as=\"ordinal\">"+str(len(zz) - 1)+"</say-as>" 
+                a+= "  offre"
 
         #a += list(list(response.text.split("zoneAfficherListeOffres"))[1].split("h1"))[0] # JSON response content
     except Exception as e:
@@ -116,7 +129,7 @@ class LaunchRequestHandler(AbstractRequestHandler):
 
     def handle(self, handler_input):
         # type: (HandlerInput) -> Response
-        speak_output = "Bienvenue dans ma recherche d'emploi vocale. Dis moi le métier, la ville ou le lieu, ou le rayon de ta recherche pour pouvoir t'aider."
+        speak_output = "Bienvenue dans ma nouvelle recherche d'emploi vocale. Dis moi le métier, la ville ou le lieu, ou le rayon de ta recherche pour pouvoir t'aider."
 
         return (
             handler_input.response_builder
@@ -209,7 +222,15 @@ class IntentReflectorHandler(AbstractRequestHandler):
         intent_name = ask_utils.get_intent_name(handler_input)
         slots = handler_input.request_envelope.request.intent.slots
         try:
-            jobname = slots['jobname'].value
+            try:
+                jobname = slots['jobname']['resolutions']['resolutionsPerAuthority'][0]['values'][0].name.value.lower()
+            #    #.resolutionsPerAuthority[0].values[0].value.name
+            except:
+                try:
+                    jobname=slots["jobname"].value.lower()
+                except:
+                    jobname = "python".lower()
+            jobname=jobname.lower().replace("symphony","symfony").replace("simphony","symfony").replace("simphoni","symfony").replace("symphonie","symfony")
             city = slots["maville"].value
             rayon = slots["monrayon"].value
         except:
@@ -235,7 +256,17 @@ class IntentReflectorHandler(AbstractRequestHandler):
                 speak_output = "l'offre de " + myoffer["content"]["title"] + " a été " + myoffer["content"]["subdescription"] + (" par " if len(company) > 0 else " ") + company + " et est basée à " + address[:myaddress]
                 speak_output += ". si tu veux, tu peux me demander l'identifiant de l'offre pour consulter toi-même la description complète."
             except Exception as e:
-                speak_output = "erreur s'est produire : "+str(e).replace("\"", "").replace("'","")+ step
+                speak_output = "désolée, l'offre que vous demandez n'est pas disponible. "
+                nombre=""
+                match len(listeoffres):
+                    case 0:
+                        nombre="il n'y a aucun résultat pour votre recherche"
+                    case 1:
+                        nombre=" il y a un seul résultat pour votre recherche."
+                    case _:
+                        nombre= " j'ai "+str(len(listeoffres))+" résultats pour votre recherche"
+                speak_output += nombre
+                #speak_output = "erreur s'est produire : "+str(e).replace("\"", "").replace("'","")+ step
         elif intent_name == "JobOfferId":
             myoffer = listeoffres[numerooffre]
             speak_output = "pour la consulter toi-même, l'ID de l'offre " +myoffer["content"]["title"]+" est "+myoffer["content"]["id"]
@@ -261,9 +292,11 @@ class IntentReflectorHandler(AbstractRequestHandler):
             speak_output+=", <say-as interpret-as=\"characters\">/</say-as>"
 
             speak_output += ", <say-as interpret-as=\"characters\">" + myoffer["content"]["id"] + "</say-as>"
-
+        elif intent_name=="SpellIntent":
+            speak_output = "tu cherche un emploi de "+ nomoffre["job"] +" et le nom de l'emploi s'épelle  <say-as interpret-as=\"characters\">"+nomoffre["job"]+ "</say-as> et la longueur du nom de l'offre d'emploi est de "+str(len(nomoffre["job"]))+" caractères , et si je remplace les caractères avec symfony et je l'epelle ça fait   <say-as interpret-as=\"characters\">"+nomoffre["job"].replace('simphony',"symfony")+"</say-as>, est-ce que tout va bien ? à plus"
         elif intent_name == "JobSearch":
             try:
+                nomoffre["job"]=jobname
                 postalcode={"toulon": "83137", "cayenne": "97302"}[city.lower()]
                 speak_output = getReponseFromAPI(postalcode, jobname, str(rayon), city)
             except Exception as e:

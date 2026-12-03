@@ -16,6 +16,16 @@
                     "samples": []
                 },
                 {
+                    "name": "SpellIntent",
+                    "slots": [],
+                    "samples": [
+                        "comment tu as épelé le nom de l emploi",
+                        "comment tu leppelles",
+                        "comment tu dis le nom de loffre demploi",
+                        "comment tu sappelle loffre demploi que je cherche"
+                    ]
+                },
+                {
                     "name": "HelloWorldIntent",
                     "slots": [],
                     "samples": [
@@ -34,42 +44,42 @@
                     "slots": [
                         {
                             "name": "jobname",
-                            "type": "JobName",
+                            "type": "JOB_NAME",
                             "samples": [
                                 "{jobname}",
-                                "un emploi de {jobname}",
-                                "je recherche un emploi de {jobname}"
+                                "un poste de {jobname}",
+                                "un emploi de {jobname}"
+
                             ]
                         },
                         {
                             "name": "maville",
                             "type": "AMAZON.City",
                             "samples": [
-                                "je cherche un emploi dans {maville}",
                                 "dans {maville}",
-                                "à {maville}",
-                                "je cherche un emploi à {maville}"
+                                "à {maville}"
                             ]
                         },
                         {
                             "name": "monrayon",
                             "type": "AMAZON.NUMBER",
                             "samples": [
-                                "je cherche un emploi à {maville} dans un rayon de {monrayon} kilometre",
+
                                 "je cherche un emploi dans un rayon de {monrayon} kilometre",
                                 "{monrayon} kilometre",
-                                "dans un rayon de {monrayon} kilomètre"
+                                "dans un rayon de {monrayon} kilometre"
                             ]
                         }
                     ],
                     "samples": [
-			"je cherche un emploi de {jobname} à {maville} dans un rayon de {monrayon} kilometre",
+
                         "je cherche un emploi de {jobname} à {maville}",
+                                "je recherche un emploi de {jobname}",
                         "{jobname} à {maville}",
                         "un emploi de {jobname} à {maville}",
                         "les offres de {jobname}",
                         "les offres à {maville}",
-                        "{jobname} à {maville} dans un rayon de {monrayon} kilometre",
+			"je cherche un emploi de {jobname} à {maville} dans un rayon de {monrayon} kilometre",
                         "je cherche un emploi dans {maville}",
                         "je cherche un emploi à {maville}",
                         "je cherche un emploi de {jobname}"
@@ -111,93 +121,111 @@
             ],
             "types": [
                 {
-                    "name": "JobName",
+                    "name": "JOB_NAME",
                     "values": [
                         {
+			    "id":"technifnroamtique", 
                             "name": {
                                 "value": "technicien informatique"
                             }
                         },
                         {
+			    "id":"techsuporinformat", 
                             "name": {
                                 "value": "technicien support informatique"
                             }
                         },
                         {
+			    "id":"techsysres", 
                             "name": {
                                 "value": "technicienne système et réseaux"
                             }
                         },
                         {
+			    "id":"devwebf", 
                             "name": {
                                 "value": "développeuse web"
                             }
                         },
                         {
+			    "id":"rubrail", 
                             "name": {
                                 "value": "ruby on rails"
                             }
                         },
                         {
+			    "id":"express", 
                             "name": {
                                 "value": "express"
                             }
                         },
                         {
+			    "id":"rub", 
                             "name": {
                                 "value": "ruby"
                             }
                         },
                         {
+			    "id":"php", 
                             "name": {
                                 "value": "php"
                             }
                         },
                         {
+			    "id":"angular", 
                             "name": {
                                 "value": "angular"
                             }
                         },
                         {
+			    "id":"symfony", 
                             "name": {
-                                "value": "symfony"
+                                "value": "Symfony",
+            "synonyms": ["développement Symfony", "développeuse Symfony","développeuse avec Symfony","développeuse php Symfony"]
                             }
                         },
                         {
+			    "id":"developpeusewordpr", 
                             "name": {
                                 "value": "développeuse wordpress",
-            "synonyms": ["développeuse word press","développeuse WordPress","développeuse word presse"]
+            "synonyms": ["développeuse WordPress"]
                             }
                         },
                         {
+			    "id":"devwordpres", 
                             "name": {
                                 "value": "développeur wordpress",
-            "synonyms": ["développeur word press","développeur WordPress","développeur word presse"]
+            "synonyms": ["développeur WordPress"]
                             }
                         },
                         {
+			    "id":"wordpres", 
                             "name": {
                                 "value": "wordpress",
-            "synonyms": ["word press","WordPress","word presse"]
+            "synonyms": ["WordPress"]
                             }
                         },
                         {
+			    "id":"node", 
                             "name": {
                                 "value": "node.js",
-            "synonyms": ["node point j.s.","node j. s."]
+            "synonyms": ["node js"]
                             }
                         },
                         {
+			    "id":"pytho", 
                             "name": {
                                 "value": "python"
                             }
                         },
                         {
+			    "id":"developwe", 
                             "name": {
                                 "value": "développeur web"
                             }
                         },
                         {
+			    "id":"techin", 
                             "name": {
                                 "value": "technicienne informatique"
                             }
@@ -210,14 +238,14 @@
             "intents": [
                 {
                     "name": "JobSearch",
-                    "confirmationRequired": true,
+                    "confirmationRequired": false,
                     "prompts": {
                         "confirmation": "Confirm.Intent.502989650849"
                     },
                     "slots": [
                         {
                             "name": "jobname",
-                            "type": "JobName",
+                            "type": "JOB_NAME",
                             "confirmationRequired": true,
                             "elicitationRequired": true,
                             "prompts": {
@@ -256,7 +284,7 @@
                 "variations": [
                     {
                         "type": "PlainText",
-                        "value": "dis une seconde fois oui pour confirmer que tu chercher bien un emploi de {jobname} à {maville} dans un rayon de {monrayon}  kilometre ou dis que tu cherches le nom d'un autre emploi pour annuler"
+                        "value": "le métier c'est {jobname} , la ville est {maville} , et tu cherches dans un rayon de {monrayon}  kilometre confirme encore une fois en disant oui"
                     }
                 ]
             },
